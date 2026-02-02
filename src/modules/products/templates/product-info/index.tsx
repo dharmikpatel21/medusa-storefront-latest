@@ -1,6 +1,7 @@
 import { HttpTypes } from "@medusajs/types"
 import { Heading, Text } from "@medusajs/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import ProductRating from "@modules/wiserReviews/ProductRating"
 
 type ProductInfoProps = {
   product: HttpTypes.StoreProduct
@@ -18,6 +19,7 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
             {product.collection.title}
           </LocalizedClientLink>
         )}
+        <ProductRating product_id={product.id} />
         <Heading
           level="h2"
           className="text-3xl leading-10 text-ui-fg-base"

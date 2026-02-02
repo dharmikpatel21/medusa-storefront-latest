@@ -5,6 +5,7 @@ import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
+import ProductRating from "@modules/wiserReviews/ProductRating"
 
 export default async function ProductPreview({
   product,
@@ -37,6 +38,7 @@ export default async function ProductPreview({
           size="full"
           isFeatured={isFeatured}
         />
+        <ProductRating product_id={product.id} />
         <div className="flex txt-compact-medium mt-4 justify-between">
           <Text className="text-ui-fg-subtle" data-testid="product-title">
             {product.title}

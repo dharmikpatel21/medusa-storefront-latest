@@ -11,6 +11,8 @@ import { notFound } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
 
 import ProductActionsWrapper from "./product-actions-wrapper"
+import ProductReviews from "@modules/wiserReviews/ProductReviews"
+import WiserReviewsInitSimple from "@modules/wiserReviews/WiserReviewsInitSimple"
 
 type ProductTemplateProps = {
   product: HttpTypes.StoreProduct
@@ -31,6 +33,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
 
   return (
     <>
+      <WiserReviewsInitSimple />
       <div
         className="content-container  flex flex-col small:flex-row small:items-start py-6 relative"
         data-testid="product-container"
@@ -64,6 +67,12 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
         <Suspense fallback={<SkeletonRelatedProducts />}>
           <RelatedProducts product={product} countryCode={countryCode} />
         </Suspense>
+      </div>
+      <div
+        className="content-container my-16 small:my-32"
+        data-testid="related-products-container"
+      >
+        <ProductReviews product_id={product.id} />
       </div>
     </>
   )
