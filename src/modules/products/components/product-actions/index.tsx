@@ -10,6 +10,7 @@ import { isEqual } from "lodash"
 import { useParams, usePathname, useSearchParams } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 import ProductPrice from "../product-price"
+import QuantityTierSelector from "../quantity-tier-selector"
 import MobileActions from "./mobile-actions"
 import { useRouter } from "next/navigation"
 
@@ -30,6 +31,7 @@ const optionsAsKeymap = (
 
 export default function ProductActions({
   product,
+  region,
   disabled,
 }: ProductActionsProps) {
   const router = useRouter()
@@ -38,6 +40,7 @@ export default function ProductActions({
 
   const [options, setOptions] = useState<Record<string, string | undefined>>({})
   const [isAdding, setIsAdding] = useState(false)
+  const [selectedTierQuantity, setSelectedTierQuantity] = useState(1)
   const countryCode = useParams().countryCode as string
 
   // If there is only 1 variant, preselect the options
@@ -128,11 +131,16 @@ export default function ProductActions({
 
     await addToCart({
       variantId: selectedVariant.id,
-      quantity: 1,
+      quantity: selectedTierQuantity,
       countryCode,
     })
 
     setIsAdding(false)
+  }
+
+  // Handler for tier selection
+  const handleTierSelect = (quantity: number, pricePerUnit: number) => {
+    setSelectedTierQuantity(quantity)
   }
 
   return (
@@ -161,6 +169,15 @@ export default function ProductActions({
         </div>
 
         <ProductPrice product={product} variant={selectedVariant} />
+
+        {selectedVariant && (
+          <QuantityTierSelector
+            variant={selectedVariant}
+            region={region}
+            onTierSelect={handleTierSelect}
+            selectedQuantity={selectedTierQuantity}
+          />
+        )}
 
         <Button
           onClick={handleAddToCart}
